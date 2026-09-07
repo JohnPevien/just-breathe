@@ -1,18 +1,18 @@
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import { BrowserRouter, Routes, Route } from 'react-router';
+import { Layout } from './components';
+import { Home, BoxBreathing } from './pages';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <div className="container mx-auto p-4 flex-grow">
-        <h1 className="text-4xl font-bold mt-8">
-          Hello world!
-        </h1>
-      </div>
-      <Footer />
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="box-breathing" element={<BoxBreathing />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
